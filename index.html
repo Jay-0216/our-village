@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>우리의 마을 — 도트 마을 키우기 RPG</title>
+  <meta name="description" content="바닷가에 떠밀려 온 내가, 섬에 마을을 세운다. 동료 여섯, 마을 키우기, 미니게임, 배 타고 계절 섬으로. Windows PC용 도트 RPG." />
+  <meta property="og:title" content="우리의 마을" />
+  <meta property="og:description" content="바닷가에 떠밀려 온 내가, 섬에 마을을 세운다." />
+  <meta property="og:image" content="media/shots/04-village.jpg" />
+  <meta name="theme-color" content="#4a2e1c" />
+  <link rel="icon" href="media/img/village-icon-32.png" />
+  <link rel="preload" href="fonts/Galmuri11-Bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/Galmuri11.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip" href="#features">본문으로 건너뛰기</a>
+
+  <!-- ── 맨 위: 게임 화면이 꽉 차고, 내려가면 장면이 바뀐다 ── -->
+  <header id="hero" class="hero" aria-label="우리의 마을 소개">
+    <div class="hero-stage">
+      <div class="hero-scenes" aria-hidden="true">
+        <img class="scene on" src="media/shots/01-beach.jpg" alt="" data-sign="summer" data-label="바닷가 · 두부 영감" />
+        <img class="scene" src="media/shots/04-village.jpg" alt="" data-sign="spring" data-label="우리 마을 · 봄" loading="lazy" decoding="async" />
+        <img class="scene" src="media/shots/07-sailing.jpg" alt="" data-sign="summer" data-label="큰 배 · 바람 타기" loading="lazy" decoding="async" />
+        <img class="scene" src="media/shots/09-maple.jpg" alt="" data-sign="autumn" data-label="단풍 섬" loading="lazy" decoding="async" />
+        <img class="scene" src="media/shots/12-christmas.jpg" alt="" data-sign="winter" data-label="크리스마스" loading="lazy" decoding="async" />
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+
+      <div class="hero-copy">
+        <h1 class="logo">
+          <img id="sign" src="media/img/sign_summer.png" width="680" height="414" alt="우리의 마을" />
+        </h1>
+        <p class="pitch panel">바닷가에 떠밀려 온 내가, 섬에 마을을 세운다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-green" href="#download">내려받기 <small>Windows · 무료</small></a>
+        </div>
+      </div>
+
+      <div class="hero-foot" aria-hidden="true">
+        <span class="scene-label panel-thin" id="scene-label">바닷가 · 두부 영감</span>
+        <span class="scroll-hint">내려 보기 ▾</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ── 자랑거리 ── -->
+    <section id="features" class="wrap" aria-labelledby="features-h">
+      <h2 id="features-h" class="tab-title">이런 게임이야</h2>
+      <p class="lead">폭풍에 배가 부서지고, 눈을 떠 보니 낯선 섬 바닷가. 길에서 동료를 만나고, 빈터에 마을을 세우고, 배를 만들어 바다로 나가.</p>
+
+      <div class="features">
+        <article class="feature panel">
+          <img src="media/shots/04-village.jpg" alt="봄날의 마을. 집과 가게가 늘어서 있고 주민들이 길을 오간다" width="1280" height="720" loading="lazy" decoding="async" />
+          <div>
+            <h3>마을 키우기와 주민</h3>
+            <p>무너진 집을 고치고 가게·카페·대장간을 지으면, 주민이 하나둘 이사 와. 저마다 이름과 말투가 있고, 아침엔 일하러 가고 저녁엔 벤치에서 수다를 떨어.</p>
+          </div>
+        </article>
+        <article class="feature panel">
+          <img src="media/shots/05-cafe.jpg" alt="카페 미니게임. 줄 선 손님들의 주문을 받아 커피를 만든다" width="1280" height="720" loading="lazy" decoding="async" />
+          <div>
+            <h3>건물마다 다른 미니게임</h3>
+            <p>카페에선 몰려드는 손님 주문을 받고, 계절마다 열리는 낚시 대회에선 동료랑 누가 더 큰 걸 낚나 겨뤄. 안 해도 마을은 자라니까, 하고 싶을 때만.</p>
+          </div>
+        </article>
+        <article class="feature panel">
+          <img src="media/shots/07-sailing.jpg" alt="큰 배를 타고 조선소를 떠나 바다로 나가는 모습" width="1280" height="720" loading="lazy" decoding="async" />
+          <div>
+            <h3>배 타고 계절 섬으로</h3>
+            <p>나룻배에서 돛단배, 큰 배까지. 바람을 타고 벚꽃 섬, 단풍 섬, 고래 바다로. 무지개 뜬 날에만 갈 수 있는 하늘섬도 있어.</p>
+          </div>
+        </article>
+        <article class="feature panel">
+          <img src="media/shots/11-newyear.jpg" alt="섣달그믐 밤 바닷가에서 소원 등불을 띄우는 모습" width="1280" height="720" loading="lazy" decoding="async" />
+          <div>
+            <h3>진짜 달력을 따라가는 행사</h3>
+            <p>게임 속 날짜는 우리 달력 그대로. 12월엔 마을에 크리스마스가 오고, 섣달그믐엔 바닷가에서 소원 등불을 띄워.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="companions panel">
+        <h3>길 위의 동료 여섯</h3>
+        <ul>
+          <li><b>두부 영감</b> 바닷가에서 나를 처음 발견한 투덜이 농부. 닭부터 몰아 보래.</li>
+          <li><b>핀</b> 허세는 좀 있어도 믿음직한 탐험가. 무너진 다리를 같이 건넌다.</li>
+          <li><b>몰리</b> 장사 감각만큼은 진짜인 떠돌이 상인.</li>
+          <li><b>단단</b> 말수 적은 장인. 길 막은 돌무더기 앞에서 만난다.</li>
+          <li><b>온돌</b> 손맛 깐깐한 요리사. 맨손 물고기 잡기부터.</li>
+          <li><b>바우</b> 핀의 옛 친구. 덩치는 큰데 좀 허당.</li>
+        </ul>
+        <p class="note">동료마다 만나는 놀이가 따로 있어. 닭 몰기, 다리 건너기, 굴러가는 봇짐 쫓기…</p>
+      </div>
+    </section>
+
+    <!-- ── 사진 ── -->
+    <section id="gallery" class="wrap" aria-labelledby="gallery-h">
+      <h2 id="gallery-h" class="tab-title">사진</h2>
+      <ul class="gallery" id="gallery-list">
+        <li><button type="button" data-full="media/shots/01-beach.jpg"><img src="media/shots/01-beach.jpg" alt="여름 바닷가. 쓰러져 있던 내가 두부 영감에게 다가간다" width="1280" height="720" loading="lazy" decoding="async" /></button></li>
+        <li><button type="button" data-full="media/shots/02-chickens.jpg"><img src="media/shots/02-chickens.jpg" alt="두부 영감과 닭 몰기 놀이" width="1280" height="720" loading="lazy" decoding="async" /></button></li>
+        <li><button type="button" data-full="media/shots/03-bridge.jpg"><img src="media/shots/03-bridge.jpg" alt="핀이 앞장서고 나는 발자국을 따라 무너진 다리를 건넌다" width="1280" height="720" loading="lazy" decoding="async" /></button></li>
+        <li><button type="button" data-full="media/shots/04-village.jpg"><img src="media/shots/04-village.jpg" alt="봄날의 마을. 집과 가게 사이로 주민들이 오간다" width="1280" height="720" loading="lazy" decoding="async" /></button></li>
+        <li><button type="button" data-full="media/shots/05-cafe.jpg"><img src="media/shots/05-cafe.jpg" alt="카페 손님 줄 받기. 주문을 보고 커피·우유·얼음을 오간다" width="1280" height="720" loading="lazy" decoding="async" /></button></li>
+        <li><button type="button" data-full="media/shots/06-fishing.jpg"><img src="media/shots/06-fishing.jpg" alt="낚시 대회. 몰리·핀·바우와 누가 더 큰 걸 낚나 겨룬다" width="1280" height="720" loading="lazy" decoding="async" /></button></li>
+        <li><button type="button" data-full="media/shots/07-sailing.jpg"><img src="media/shots/07-sailing.jpg" alt="큰 배를 타고 조선소를 떠난다. 왼쪽 아래는 바람 나침반" width="1280" height="720" loading="lazy" decoding="async" /></button></li>
+        <li><button type="button" data-full="media/shots/08-blossom.jpg"><img src="media/shots/08-blossom.jpg" alt="벚꽃 문이 서 있는 봄 섬" width="1280" height="720" loading="lazy" decoding="async" /></button></li>
+        <li><button type="button" data-full="media/shots/09-maple.jpg"><img src="media/shots/09-maple.jpg" alt="단풍이 든 가을 섬" width="1280" height="720" loading="lazy" decoding="async" /></button></li>
+        <li><button type="button" data-full="media/shots/10-sky.jpg"><img src="media/shots/10-sky.jpg" alt="비 갠 날 바다에 뜬 무지개. 하늘섬으로 가는 길" width="1280" height="720" loading="lazy" decoding="async" /></button></li>
+        <li><button type="button" data-full="media/shots/11-newyear.jpg"><img src="media/shots/11-newyear.jpg" alt="섣달그믐 밤, 동료들과 바닷가에서 소원 등불을 띄운다" width="1280" height="720" loading="lazy" decoding="async" /></button></li>
+        <li><button type="button" data-full="media/shots/12-christmas.jpg"><img src="media/shots/12-christmas.jpg" alt="눈 내리는 크리스마스 저녁, 큰 나무와 눈사람이 있는 마을" width="1280" height="720" loading="lazy" decoding="async" /></button></li>
+      </ul>
+    </section>
+
+    <!-- ── 내려받기 ── -->
+    <section id="download" class="wrap" aria-labelledby="download-h">
+      <h2 id="download-h" class="tab-title">내려받기</h2>
+      <div class="download panel">
+        <p class="lead">Windows 10·11 PC용, 무료. 둘 중 편한 걸로 받아.</p>
+        <div class="dl-grid">
+          <a class="dl btn-green" id="dl-setup" href="#download" data-pending>
+            <b>설치판</b>
+            <span>설치하면 바탕 화면·시작 메뉴에 생겨. 지울 때도 깔끔하게.</span>
+            <small>OurVillage-Setup.exe</small>
+          </a>
+          <a class="dl" id="dl-portable" href="#download" data-pending>
+            <b>설치 없이</b>
+            <span>받은 파일을 바로 실행. USB에 넣어 다녀도 돼.</span>
+            <small>OurVillage-Portable.exe</small>
+          </a>
+        </div>
+        <p class="note" id="dl-note">링크는 곧 열려. 아직 만드는 중이라 버그가 보이면 알려 줘!</p>
+      </div>
+
+      <div class="smartscreen panel" aria-labelledby="ss-h">
+        <h3 id="ss-h">「Windows PC 보호」 창이 뜨면</h3>
+        <p>개인이 만든 게임이라 서명이 없어서, 처음 실행할 때 파란 창이 뜰 수 있어. 위험한 게 아니라 낯선 파일이라는 뜻이야.</p>
+        <ol class="ss-steps">
+          <li>
+            <figure>
+              <div class="ss-win" role="img" aria-label="Windows PC 보호 창. 본문 아래 추가 정보 글자가 강조되어 있다">
+                <div class="ss-title">Windows의 PC 보호</div>
+                <div class="ss-body">Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다. 이 앱을 실행하면 PC가 위험에 노출될 수 있습니다.</div>
+                <div class="ss-link ss-hit">추가 정보</div>
+                <div class="ss-buttons"><span class="ss-b ss-b-main">실행 안 함</span></div>
+              </div>
+              <figcaption><b>1</b> 글 아래 <em>추가 정보</em>를 누르고</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <div class="ss-win" role="img" aria-label="추가 정보를 누른 뒤의 창. 실행 단추가 강조되어 있다">
+                <div class="ss-title">Windows의 PC 보호</div>
+                <div class="ss-body">앱: OurVillage-Setup.exe<br />게시자: 알 수 없는 게시자</div>
+                <div class="ss-buttons"><span class="ss-b ss-hit">실행</span><span class="ss-b ss-b-main">실행 안 함</span></div>
+              </div>
+              <figcaption><b>2</b> 새로 생긴 <em>실행</em>을 누르면 끝</figcaption>
+            </figure>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <img src="media/img/village-icon-256.png" width="48" height="48" alt="" />
+    <p><b>우리의 마을</b> · Windows PC용 도트 마을 키우기 RPG · 아직 만드는 중</p>
+    <p class="small">글꼴: <a href="https://github.com/quiple/galmuri">갈무리(Galmuri)</a> © Lee Minseo, <a href="fonts/ofl.md">SIL Open Font License 1.1</a> · 그림·소리·음악은 게임과 함께 직접 만들었어.</p>
+    <p class="small">© 2026 우리의 마을 · 만든 사람 <a href="https://github.com/Jay-0216">Jay-0216</a></p>
+  </footer>
+
+  <dialog id="lightbox" aria-label="사진 크게 보기">
+    <img id="lightbox-img" alt="" />
+    <p id="lightbox-cap"></p>
+    <div class="lb-ui">
+      <button type="button" class="btn btn-small" data-lb="-1" aria-label="이전 사진">◀</button>
+      <button type="button" class="btn btn-small" data-lb="close">닫기</button>
+      <button type="button" class="btn btn-small" data-lb="1" aria-label="다음 사진">▶</button>
+    </div>
+  </dialog>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
