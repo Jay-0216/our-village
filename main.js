@@ -228,5 +228,9 @@
       a.addEventListener('click', (e) => e.preventDefault());
     }
   }
-  if (ready) document.getElementById('dl-note').textContent = '아직 만드는 중이라 버그가 보이면 알려 줘!';
+  // 링크가 열리면 「곧 열려」만 빼고 제보 안내(html의 링크)는 그대로 둔다
+  if (ready) {
+    const note = document.getElementById('dl-note');
+    note.firstChild.textContent = note.firstChild.textContent.replace(/^링크는 곧 열려\.\s*/, '');
+  }
 })();
