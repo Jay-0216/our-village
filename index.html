@@ -13,19 +13,19 @@
   <link rel="preload" href="fonts/Galmuri11-Bold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/Galmuri11.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
+  <!-- 움직임을 줄이지 않았으면 처음부터 움직임판 배치로(스크립트가 꺼져 있으면 그냥 정지판) -->
+  <script>matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.add('motion');</script>
 </head>
 <body>
   <a class="skip" href="#features">본문으로 건너뛰기</a>
 
-  <!-- ── 맨 위: 게임 화면이 꽉 차고, 내려가면 장면이 바뀐다 ── -->
+  <!-- ── 맨 위: 먼바다에서 섬이 다가온다(움직임은 main.js, 없으면 바닷가 한 장) ── -->
   <header id="hero" class="hero" aria-label="우리의 마을 소개">
     <div class="hero-stage">
       <div class="hero-scenes" aria-hidden="true">
-        <img class="scene on" src="media/shots/01-beach.jpg" alt="" data-sign="summer" data-label="바닷가 · 두부 영감" />
-        <img class="scene" src="media/shots/04-village.jpg" alt="" data-sign="spring" data-label="우리 마을 · 봄" loading="lazy" decoding="async" />
-        <img class="scene" src="media/shots/07-sailing.jpg" alt="" data-sign="summer" data-label="큰 배 · 바람 타기" loading="lazy" decoding="async" />
-        <img class="scene" src="media/shots/09-maple.jpg" alt="" data-sign="autumn" data-label="단풍 섬" loading="lazy" decoding="async" />
-        <img class="scene" src="media/shots/12-christmas.jpg" alt="" data-sign="winter" data-label="크리스마스" loading="lazy" decoding="async" />
+        <img class="layer sea" src="media/shots/10-sky.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" />
+        <img class="layer shore" src="media/shots/01-beach.jpg" alt="" width="1280" height="720" fetchpriority="high" />
+        <div class="layer swell"></div>
       </div>
       <div class="hero-shade" aria-hidden="true"></div>
 
@@ -33,9 +33,10 @@
         <h1 class="logo">
           <img id="sign" src="media/img/sign_summer.png" width="680" height="414" alt="우리의 마을" />
         </h1>
-        <p class="pitch panel">바닷가에 떠밀려 온 내가, 섬에 마을을 세운다.</p>
+        <p class="pitch panel"><span>바닷가에 떠밀려 온 내가,</span> <span>섬에 마을을 세운다.</span></p>
         <div class="hero-actions">
           <a class="btn btn-green" href="#download">내려받기 <small>Windows · 무료</small></a>
+          <a class="btn" href="#trailer" data-play-trailer>▶ 예고편 보기</a>
         </div>
       </div>
 
@@ -47,6 +48,66 @@
   </header>
 
   <main>
+    <!-- ── 사계절: 내려가면 봄·여름·가을·겨울 장면이 차례로 바뀐다(움직임 없으면 계절마다 한 장) ── -->
+    <section id="seasons" class="seasons" aria-labelledby="seasons-h">
+      <div class="wrap">
+        <h2 id="seasons-h" class="tab-title">사계절</h2>
+        <p class="lead">봄엔 벚꽃 섬, 여름엔 바다, 가을엔 단풍, 겨울엔 눈 내리는 마을. 게임 속 계절은 우리 달력 그대로 흘러가.</p>
+      </div>
+      <div class="season-track">
+        <div class="season-stage">
+          <figure class="season-shot key" data-season="spring">
+            <img src="media/shots/08-blossom.jpg" alt="벚꽃 문이 서 있는 봄 섬" width="1280" height="720" loading="lazy" decoding="async" />
+            <figcaption><b>봄</b> 벚꽃 섬</figcaption>
+          </figure>
+          <figure class="season-shot" data-season="spring">
+            <img src="media/shots/04-village.jpg" alt="봄날의 마을. 집과 가게 사이로 주민들이 오간다" width="1280" height="720" loading="lazy" decoding="async" />
+            <figcaption><b>봄</b> 우리 마을</figcaption>
+          </figure>
+          <figure class="season-shot" data-season="spring">
+            <img src="media/shots/02-chickens.jpg" alt="두부 영감과 닭 몰기 놀이" width="1280" height="720" loading="lazy" decoding="async" />
+            <figcaption><b>봄</b> 닭 몰기</figcaption>
+          </figure>
+          <figure class="season-shot key" data-season="summer">
+            <img src="media/shots/01-beach.jpg" alt="여름 바닷가. 쓰러져 있던 내가 두부 영감에게 다가간다" width="1280" height="720" loading="lazy" decoding="async" />
+            <figcaption><b>여름</b> 바닷가</figcaption>
+          </figure>
+          <figure class="season-shot" data-season="summer">
+            <img src="media/shots/03-bridge.jpg" alt="핀을 따라 무너진 다리를 건넌다" width="1280" height="720" loading="lazy" decoding="async" />
+            <figcaption><b>여름</b> 무너진 다리</figcaption>
+          </figure>
+          <figure class="season-shot" data-season="summer">
+            <img src="media/shots/07-sailing.jpg" alt="큰 배를 타고 조선소를 떠난다" width="1280" height="720" loading="lazy" decoding="async" />
+            <figcaption><b>여름</b> 큰 배 타기</figcaption>
+          </figure>
+          <figure class="season-shot" data-season="summer">
+            <img src="media/shots/10-sky.jpg" alt="비 갠 바다에 뜬 무지개. 하늘섬으로 가는 길" width="1280" height="720" loading="lazy" decoding="async" />
+            <figcaption><b>여름</b> 무지개 바다</figcaption>
+          </figure>
+          <figure class="season-shot key" data-season="autumn">
+            <img src="media/shots/09-maple.jpg" alt="단풍이 든 가을 섬" width="1280" height="720" loading="lazy" decoding="async" />
+            <figcaption><b>가을</b> 단풍 섬</figcaption>
+          </figure>
+          <figure class="season-shot" data-season="autumn">
+            <img src="media/shots/13-autumn.jpg" alt="단풍 든 마을 광장, 해 질 녘 모닥불 곁에 모인 사람들" width="1280" height="720" loading="lazy" decoding="async" />
+            <figcaption><b>가을</b> 해 질 녘 마을</figcaption>
+          </figure>
+          <figure class="season-shot key" data-season="winter">
+            <img src="media/shots/12-christmas.jpg" alt="눈 내리는 크리스마스 저녁의 마을" width="1280" height="720" loading="lazy" decoding="async" />
+            <figcaption><b>겨울</b> 크리스마스</figcaption>
+          </figure>
+          <figure class="season-shot" data-season="winter">
+            <img src="media/shots/11-newyear.jpg" alt="섣달그믐 밤, 바닷가에서 소원 등불을 띄운다" width="1280" height="720" loading="lazy" decoding="async" />
+            <figcaption><b>겨울</b> 섣달그믐 등불</figcaption>
+          </figure>
+          <div class="season-hud" aria-hidden="true">
+            <img class="season-sign" src="media/img/sign_spring.png" width="680" height="414" alt="" loading="lazy" decoding="async" />
+            <ol class="season-dots"><li data-season="spring">봄</li><li data-season="summer">여름</li><li data-season="autumn">가을</li><li data-season="winter">겨울</li></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ── 자랑거리 ── -->
     <section id="features" class="wrap" aria-labelledby="features-h">
       <h2 id="features-h" class="tab-title">이런 게임이야</h2>
@@ -116,6 +177,28 @@
       </ul>
     </section>
 
+    <!-- ── 예고편 ── -->
+    <section id="trailer" class="wrap" aria-labelledby="trailer-h">
+      <h2 id="trailer-h" class="tab-title">예고편</h2>
+      <div class="trailer panel">
+        <div class="trailer-tabs" role="tablist" aria-label="예고편 길이">
+          <button type="button" role="tab" id="tab-short" aria-selected="true" aria-controls="video-box" data-src="media/trailer-short.webm" data-mp4="media/trailer-short.mp4" data-poster="media/trailer-short-poster.jpg">짧게 <small>43초</small></button>
+          <button type="button" role="tab" id="tab-long" aria-selected="false" aria-controls="video-box" data-src="media/trailer-long.webm" data-mp4="media/trailer-long.mp4" data-poster="media/trailer-long-poster.jpg">길게 <small>1분 36초</small></button>
+        </div>
+        <div class="video-box" id="video-box" role="tabpanel" aria-labelledby="tab-short">
+          <video id="video" muted playsinline loop preload="none" poster="media/trailer-short-poster.jpg" aria-label="우리의 마을 예고편">
+            <source src="media/trailer-short.webm" type="video/webm" />
+            <source src="media/trailer-short.mp4" type="video/mp4" />
+          </video>
+          <div class="video-ui">
+            <button type="button" class="btn btn-small" id="play" aria-pressed="false">▶ 재생</button>
+            <button type="button" class="btn btn-small" id="unmute" aria-pressed="false">🔇 소리 켜기</button>
+          </div>
+        </div>
+        <p class="note">게임 음악과 효과음이 들어 있어. 처음엔 소리 꺼진 채로 나와.</p>
+      </div>
+    </section>
+
     <!-- ── 내려받기 ── -->
     <section id="download" class="wrap" aria-labelledby="download-h">
       <h2 id="download-h" class="tab-title">내려받기</h2>
@@ -183,6 +266,8 @@
     </div>
   </dialog>
 
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
   <script src="main.js" defer></script>
 </body>
 </html>
