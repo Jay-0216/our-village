@@ -166,6 +166,17 @@ dialog#lightbox::backdrop { background: #0e1428d9; }
 .video-box video { width: 100%; aspect-ratio: 16 / 9; background: #000; image-rendering: pixelated; }
 .video-ui { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 10px; line-height: 1.2; }
 
+/* 예고편 진행 막대: 평소 3px로 낮게, 방향키·마우스 올림 때 굵어지고 시간 글자가 나타남(main.js가 .on을 토글) */
+.tl { display: flex; align-items: center; gap: 12px; height: 26px; padding: 0 12px; background: #000; line-height: 1; }
+.tl-track { position: relative; flex: 1; height: 26px; cursor: pointer; touch-action: pan-y; outline-offset: -2px; -webkit-tap-highlight-color: transparent; }
+.tl-rail { position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: #fff3; overflow: hidden; }
+.tl-fill { width: 100%; height: 100%; background: var(--ui-green-hi); transform-origin: 0 50%; transform: scaleX(0); }
+.tl-thumb { position: absolute; top: 50%; left: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--ui-coin); box-shadow: 0 0 0 2px var(--ui-wood-dark); transform: scale(0); pointer-events: none; }
+.tl-time { min-width: 5.6em; text-align: right; font: 700 13px/1 var(--font); color: var(--ui-paper); opacity: 0; }
+.tl-track:focus-visible { outline: 3px solid var(--ui-coin); }
+.video-ui { bottom: 38px; }
+@media (prefers-reduced-motion: reduce) { .tl-rail, .tl-fill, .tl-thumb, .tl-time { transition: none; } }
+
 /* ── 내려받기 ── */
 .download .lead { margin-bottom: 18px; }
 .dl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }

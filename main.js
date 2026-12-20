@@ -178,6 +178,137 @@
     video.addEventListener('volumechange', setMuteUi);
     video.addEventListener('click', () => (video.paused ? play() : video.pause()));
 
+    // ── 진행 막대: 평소 낮게, 방향키·마우스 올림 때 굵어지고 잠시 뒤 다시 낮아짐. ← → 는 10초씩
+    const TT = window.TrailerTime;
+    const box = document.getElementById('video-box');
+    const track = document.getElementById('tl-track');
+    if (TT && track) {
+      const rail = track.querySelector('.tl-rail');
+      const fill = track.querySelector('.tl-fill');
+      const thumb = track.querySelector('.tl-thumb');
+      const timeEl = document.getElementById('tl-time');
+      const g = window.gsap;
+      let lit = false;
+      let hold = 0;
+      let dragging = false;
+      let hovering = false;
+      let hasPlayed = false;
+      const dur = () => (Number.isFinite(video.duration) ? video.duration : 0);
+
+      const paint = () => {
+        const d = dur();
+        const r = TT.ratio(video.currentTime, d);
+        fill.style.transform = `scaleX(${r})`;
+        thumb.style.left = `${r * 100}%`;
+        const now = `${TT.fmt(video.currentTime)} / ${TT.fmt(d)}`;
+        timeEl.textContent = now;
+        track.setAttribute('aria-valuemax', String(Math.round(d)));
+        track.setAttribute('aria-valuenow', String(Math.floor(video.currentTime)));
+        track.setAttribute('aria-valuetext', now);
+      };
+      // 막대 굵기·점·글자. 움직임 줄이기면 애니메이션 없이 바로
+      const look = (on) => {
+        const to = { rail: { height: on ? 9 : 3, marginTop: on ? -4.5 : -1.5 }, thumb: { scale: on ? 1 : 0 }, time: { opacity: on ? 1 : 0 } };
+        if (g && !reduce.matches) {
+          g.to(rail, { ...to.rail, duration: on ? 0.45 : 0.3, ease: on ? 'back.out(2.4)' : 'power2.out', overwrite: true });
+          g.to(thumb, { ...to.thumb, duration: on ? 0.55 : 0.25, ease: on ? 'elastic.out(1.1, 0.45)' : 'power2.in', overwrite: true });
+          g.to(timeEl, { ...to.time, duration: 0.25, overwrite: true });
+        } else {
+          rail.style.height = `${to.rail.height}px`;
+          rail.style.marginTop = `${to.rail.marginTop}px`;
+          thumb.style.transform = `scale(${to.thumb.scale})`;
+          timeEl.style.opacity = String(to.time.opacity);
+        }
+      };
+      const settle = () => {
+        if (dragging || hovering || document.activeElement === track) return;
+        lit = false;
+        look(false);
+      };
+      const wake = (ms = 2500) => {
+        clearTimeout(hold);
+        if (!lit) {
+          lit = true;
+          look(true);
+        }
+        hold = setTimeout(settle, ms);
+      };
+      const seekTo = (t) => {
+        if (!dur()) video.preload = 'auto';
+        if (!dur()) return;
+        video.currentTime = Math.min(t, Math.max(0, dur() - 0.1)); // 끝에서 되감겨 처음으로 돌지 않게
+        paint();
+      };
+      const jump = (delta) => {
+        seekTo(TT.seekBy(video.currentTime, delta, dur()));
+        wake();
+      };
+
+      // 영상 정보가 바뀔 때마다(탭 바꿈 포함) 막대를 새 영상에 맞춘다
+      ['loadstart', 'emptied', 'loadedmetadata', 'durationchange', 'timeupdate', 'seeked'].forEach((n) => video.addEventListener(n, paint));
+      video.addEventListener('playing', () => { hasPlayed = true; });
+      const tick = () => {
+        paint();
+        if (!video.paused) requestAnimationFrame(tick);
+      };
+      video.addEventListener('play', () => requestAnimationFrame(tick));
+      tabs.forEach((t) => t.addEventListener('click', () => { video.currentTime = 0; paint(); }));
+      paint();
+      look(false);
+
+      // 막대 위 클릭·드래그(마우스·손가락 모두)
+      const at = (e) => {
+        const b = track.getBoundingClientRect();
+        seekTo(TT.fromRatio((e.clientX - b.left) / b.width, dur()));
+      };
+      track.addEventListener('pointerdown', (e) => {
+        if (e.button > 0) return;
+        dragging = true;
+        track.setPointerCapture(e.pointerId);
+        track.focus({ preventScroll: true });
+        wake(4000);
+        at(e);
+      });
+      track.addEventListener('pointermove', (e) => { if (dragging) at(e); });
+      const drop = () => { if (dragging) { dragging = false; wake(); } };
+      track.addEventListener('pointerup', drop);
+      track.addEventListener('pointercancel', drop);
+
+      // 마우스가 영상 칸 위에 있으면 막대를 키워 둔다
+      box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovering = true; wake(60000); } });
+      box.addEventListener('pointerleave', () => { hovering = false; wake(1200); });
+      track.addEventListener('focus', () => wake(60000));
+      track.addEventListener('blur', () => wake(1200));
+
+      // 막대에 포커스가 있을 때: ← → 10초, Home/End, 스페이스·K 재생/멈춤
+      track.addEventListener('keydown', (e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        const k = e.key;
+        if (k === 'ArrowLeft' || k === 'ArrowRight') jump(k === 'ArrowRight' ? TT.STEP : -TT.STEP);
+        else if (k === 'Home') { seekTo(0); wake(); }
+        else if (k === 'End') { seekTo(dur()); wake(); }
+        else if (k === ' ' || k === 'k' || k === 'K') (video.paused ? play() : video.pause());
+        else return;
+        e.preventDefault();
+        e.stopPropagation();
+      });
+
+      // 페이지 어디서든: 영상 칸에 마우스가 있거나 포커스가 있거나, (재생한 뒤) 영상이 화면에 보이면 ← → 로 10초
+      document.addEventListener('keydown', (e) => {
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'k' && e.key !== 'K') return;
+        const t = e.target;
+        if (t instanceof Element && (t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"], dialog, [role=tablist], [role=slider]'))) return;
+        const r = box.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const shown = Math.min(r.bottom, vh) - Math.max(r.top, 0) > r.height * 0.5;
+        if (!(hovering || box.contains(document.activeElement) || (hasPlayed && shown))) return;
+        e.preventDefault();
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') jump(e.key === 'ArrowRight' ? TT.STEP : -TT.STEP);
+        else { video.paused ? play() : video.pause(); wake(); }
+      });
+    }
+
     function pick(tab) {
       tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
       document.getElementById('video-box').setAttribute('aria-labelledby', tab.id);
