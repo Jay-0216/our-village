@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>우리의 마을</title>
+    <link rel="icon" type="image/png" href="assets/logo/village-icon-32.png" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #03050c; overflow: hidden; }
+      /* 게임이라 글자를 끌어 선택하지 않는다(파랗게 남아 안 풀리던 것). 글 쓰는 칸만 예외 */
+      html, body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+      input, textarea, [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
+      #game { width: 100vw; height: 100vh; }
+      canvas { image-rendering: pixelated; }
+    </style>
+    <script type="module" crossorigin src="/our-village/play/assets/index-Blbg9v-1.js"></script>
+    <link rel="stylesheet" crossorigin href="/our-village/play/assets/index-Ci7O2QhB.css">
+  </head>
+  <body>
+    <div id="game"></div>
+  </body>
+</html>
