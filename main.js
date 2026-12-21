@@ -4,8 +4,8 @@
 
   // ── 내려받기 링크: 올릴 곳이 정해지면 여기만 채운다(빈 값이면 「준비 중」)
   const DOWNLOADS = {
-    setup: 'https://github.com/Jay-0216/our-village/releases/latest/download/OurVillage-Setup-1.0.0.exe',
-    portable: 'https://github.com/Jay-0216/our-village/releases/latest/download/OurVillage-Portable-1.0.0.exe',
+    setup: 'https://github.com/Jay-0216/our-village/releases/latest/download/OurVillage-Setup-0.9.1.exe',
+    portable: 'https://github.com/Jay-0216/our-village/releases/latest/download/OurVillage-Portable-0.9.1.exe',
   };
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
